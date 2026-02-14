@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | BookLog</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📚 BookLog</h1>
+            <p class="subtitle">Registra tus lecturas y comparte tu opinión</p>
+        </header>
+
+        <!-- Formulario -->
+        <div class="form-container">
+            <h2><%= titulo %></h2>
+            
+            <% if (error) { %>
+                <div class="alert alert-error">
+                    ⚠️ <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/api/libros" method="POST" class="book-form">
+                <!-- Título -->
+                <div class="form-group">
+                    <label for="titulo">📖 Título del libro *</label>
+                    <input 
+                        type="text" 
+                        id="titulo" 
+                        name="titulo" 
+                        value="<%= libro ? libro.titulo : '' %>"
+                        placeholder="Ej: Cien años de soledad"
+                        required
+                    >
+                </div>
+
+                <!-- Autor -->
+                <div class="form-group">
+                    <label for="autor">✍️ Autor/a *</label>
+                    <input 
+                        type="text" 
+                        id="autor" 
+                        name="autor" 
+                        value="<%= libro ? libro.autor : '' %>"
+                        placeholder="Ej: Gabriel García Márquez"
+                        required
+                    >
+                </div>
+
+                <!-- Opinión -->
+                <div class="form-group">
+                    <label for="opinion">💭 Tu opinión *</label>
+                    <textarea 
+                        id="opinion" 
+                        name="opinion" 
+                        rows="4"
+                        placeholder="¿Qué te pareció el libro? ¿Lo recomendarías?"
+                        required
+                    ><%= libro ? libro.opinion : '' %></textarea>
+                </div>
+
+                <!-- Puntuación -->
+                <div class="form-group">
+                    <label>⭐ Puntuación *</label>
+                    <div class="rating-container">
+                        <div class="rating-options">
+                            <input type="radio" name="puntuacion" id="puntuacion1" value="1" <%= libro && libro.puntuacion == 1 ? 'checked' : '' %> required>
+                            <label for="puntuacion1" title="1 estrella">⭐</label>
+                            
+                            <input type="radio" name="puntuacion" id="puntuacion2" value="2" <%= libro && libro.puntuacion == 2 ? 'checked' : '' %>>
+                            <label for="puntuacion2" title="2 estrellas">⭐⭐</label>
+                            
+                            <input type="radio" name="puntuacion" id="puntuacion3" value="3" <%= libro && libro.puntuacion == 3 ? 'checked' : '' %>>
+                            <label for="puntuacion3" title="3 estrellas">⭐⭐⭐</label>
+                            
+                            <input type="radio" name="puntuacion" id="puntuacion4" value="4" <%= libro && libro.puntuacion == 4 ? 'checked' : '' %>>
+                            <label for="puntuacion4" title="4 estrellas">⭐⭐⭐⭐</label>
+                            
+                            <input type="radio" name="puntuacion" id="puntuacion5" value="5" <%= libro && libro.puntuacion == 5 ? 'checked' : '' %>>
+                            <label for="puntuacion5" title="5 estrellas">⭐⭐⭐⭐⭐</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        📥 Guardar Libro
+                    </button>
+                    <a href="/libros" class="btn btn-secondary">
+                        📋 Ver mis libros
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

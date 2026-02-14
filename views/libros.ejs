@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | BookLog</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📚 BookLog</h1>
+            <p class="subtitle">Mis lecturas registradas</p>
+        </header>
+
+        <!-- Barra de acciones -->
+        <div class="actions-bar">
+            <a href="/" class="btn btn-primary">
+                ➕ Añadir nuevo libro
+            </a>
+        </div>
+
+        <!-- Lista de libros -->
+        <div class="books-grid">
+            <% if (mensaje) { %>
+                <div class="empty-state">
+                    <p>📭 <%= mensaje %></p>
+                    <a href="/" class="btn btn-primary">¡Registra tu primer libro!</a>
+                </div>
+            <% } else { %>
+                <% libros.forEach(function(libro) { %>
+                    <div class="book-card">
+                        <div class="book-header">
+                            <h3 class="book-title"><%= libro.titulo %></h3>
+                            <span class="book-author">por <%= libro.autor %></span>
+                        </div>
+                        
+                        <div class="book-rating">
+                            <% for(let i = 0; i < libro.puntuacion; i++) { %>
+                                ⭐
+                            <% } %>
+                            <% for(let i = libro.puntuacion; i < 5; i++) { %>
+                                ☆
+                            <% } %>
+                        </div>
+                        
+                        <div class="book-opinion">
+                            <p>"<%= libro.opinion %>"</p>
+                        </div>
+                        
+                        <div class="book-footer">
+                            <span class="book-date">
+                                📅 <%= new Date(libro.fecha).toLocaleDateString('es-ES', { 
+                                    year: 'numeric', 
+                                    month: 'long', 
+                                    day: 'numeric' 
+                                }) %>
+                            </span>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
